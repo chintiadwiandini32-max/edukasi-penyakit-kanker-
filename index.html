@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeduliKanker — Pusat Informasi &amp; Edukasi Penyakit Kanker</title>
+    <meta name="description" content="Portal informasi lengkap mengenai penyakit kanker: pengertian, stadium, jenis-jenis kanker, tanda bahaya, pencegahan CERDIK, pilihan pengobatan, serta mitos dan fakta.">
+    <meta name="author" content="Chintia Dwi Andini (chintiadwiandini32@gmail.com)">
+
+    <!-- Memuat font Inter dari Google Fonts untuk keterbacaan optimal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Memuat Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Konfigurasi Tailwind CSS untuk dukungan Dark Mode berbasis class dan font Inter -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                            950: '#042f2e',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.35s ease-out forwards',
+                        'slide-up': 'slideUp 0.4s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(14px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-300 selection:bg-teal-200 selection:text-teal-900 dark:selection:bg-teal-800 dark:selection:text-teal-50 overflow-x-hidden">
+
+    <!-- Indikator Progres Membaca di Bagian Atas Layar -->
+    <div id="readingProgressContainer" class="fixed top-0 left-0 w-full h-1 z-[60] bg-transparent pointer-events-none">
+        <div id="readingProgressBar" class="h-full w-0 bg-gradient-to-r from-teal-500 via-sky-500 to-rose-400 transition-all duration-150"></div>
+    </div>
+
+    <!-- Navigasi Utama (Header Sticky & Responsif) -->
+    <header class="sticky top-0 z-50 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo & Nama Merek -->
+                <a href="#beranda" class="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-teal-500 rounded-xl p-1">
+                    <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-sky-600 text-white shadow-sm group-hover:shadow-md transition-shadow">
+                        <!-- Ikon Pita Kesadaran Kanker (Inline SVG) -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 13.5c-2.8-3.2-4.5-5.6-4.5-7.8A4.5 4.5 0 0 1 12 2a4.5 4.5 0 0 1 4.5 3.7c0 2.2-1.7 4.6-4.5 7.8Z"></path>
+                            <path d="M12 13.5 7.5 21"></path>
+                            <path d="M12 13.5 16.5 21"></path>
+                        </svg>
+                    </span>
+                    <div class="flex flex-col leading-tight">
+                        <span class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Peduli<span class="text-teal-600 dark:text-teal-400">Kanker</span></span>
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Edukasi Kesehatan</span>
+                    </div>
+                </a>
+
+                <!-- Tautan Navigasi Desktop -->
+                <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1">
+                    <a href="#tentang" class="nav-link px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-teal-50 dark:hover:bg-slate-800 transition-colors">Tentang</a>
+                    <a href="#jenis" class="nav-link px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-teal-50 dark:hover:bg-slate-800 transition-colors">Jenis Kanker</a>
+                    <a href="#gejala" class="nav-link px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-teal-50 dark:hover:bg-slate-800 transition-colors">Gejala</a>
+                    <a href="#pencegahan" class="nav-link px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-teal-50 dark:hover:bg-slate-800 transition-colors">Pencegahan</a>
+                    <a href="#pengobatan" class="nav-link px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-teal-50 dark:hover:bg-slate-800 transition-colors">Pengobatan</a>
+                    <a href="#mitos" class="nav-link px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-teal-50 dark:hover:bg-slate-800 transition-colors">Mitos &amp; Fakta</a>
+                </nav>
+
+                <!-- Tombol Aksi & Toggle Tema -->
+                <div class="flex items-center gap-2">
+                    <!-- Tombol Mode Terang / Gelap -->
+                    <button id="themeToggle" type="button" aria-label="Ganti tema tampilan" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <!-- Ikon Bulan (Tampil di Mode Terang) -->
+                        <svg id="iconMoon" class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                        </svg>
+                        <!-- Ikon Matahari (Tampil di Mode Gelap) -->
+                        <svg id="iconSun" class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Tombol Pintasan Daftar Periksa Gejala (Desktop) -->
+                    <a href="#gejala" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white shadow-sm hover:shadow transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                        <span>Catat Gejala</span>
+                    </a>
+
+                    <!-- Tombol Menu Mobile -->
+                    <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <svg id="menuIconOpen" class="w-5 h-5 block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="4" x2="20" y1="6" y2="6"></line>
+                            <line x1="4" x2="20" y1="12" y2="12"></line>
+                            <line x1="4" x2="20" y1="18" y2="18"></line>
+                        </svg>
+                        <svg id="menuIconClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" x2="6" y1="6" y2="18"></line>
+                            <line x1="6" x2="18" y1="6" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Navigasi Mobile -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 shadow-lg">
+            <nav class="flex flex-col space-y-1">
+                <a href="#tentang" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 dark:hover:text-teal-300">Tentang Kanker</a>
+                <a href="#jenis" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 dark:hover:text-teal-300">Jenis Kanker</a>
+                <a href="#gejala" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 dark:hover:text-teal-300">Tanda &amp; Gejala</a>
+                <a href="#pencegahan" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 dark:hover:text-teal-300">Pencegahan CERDIK</a>
+                <a href="#pengobatan" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 dark:hover:text-teal-300">Metode Pengobatan</a>
+                <a href="#mitos" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 dark:hover:text-teal-300">Mitos &amp; Fakta</a>
+                <a href="#sumber" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 dark:hover:text-teal-300">FAQ &amp; Rujukan Resmi</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Bagian Beranda / Hero -->
+        <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-teal-50/70 via-white to-slate-50 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-200/70 dark:border-slate-800/70">
+            <!-- Dekorasi Latar Belakang Halus -->
+            <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-teal-200/35 dark:bg-teal-900/20 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-sky-200/35 dark:bg-sky-900/20 blur-3xl"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Kolom Teks Utama -->
+                    <div class="lg:col-span-7 space-y-6 animate-slide-up">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-teal-200 dark:border-teal-800/70 shadow-sm text-xs sm:text-sm font-semibold text-teal-700 dark:text-teal-300">
+                            <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+                            <span>Pengetahuan adalah Langkah Pertama Deteksi Dini</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+                            Kenali <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-sky-600 dark:from-teal-400 dark:to-sky-400">Penyakit Kanker</span> dengan Informasi yang Jelas &amp; Terpercaya
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                            Banyak jenis kanker dapat dicegah dan memiliki peluang penanganan yang jauh lebih baik bila ditemukan sejak tahap awal. Pelajari cara kerja sel kanker, tanda yang perlu diwaspadai, langkah pencegahan harian, hingga opsi perawatan medis modern.
+                        </p>
+
+                        <!-- Kredit Penulis & Kontak Email -->
+                        <div class="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 shadow-sm max-w-full">
+                            <span class="w-9 h-9 rounded-full bg-gradient-to-br from-teal-500 to-sky-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0" aria-hidden="true">CD</span>
+                            <div class="flex flex-col text-xs sm:text-sm leading-snug min-w-0">
+                                <div>
+                                    <span class="text-slate-500 dark:text-slate-400">Penulis:</span>
+                                    <span class="font-semibold text-slate-900 dark:text-white ml-1">Chintia Dwi Andini</span>
+                                </div>
+                                <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                                    <a href="mailto:chintiadwiandini32@gmail.com" class="inline-flex items-center gap-1.5 text-teal-600 dark:text-teal-400 hover:underline font-medium break-all">
+                                        <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                        </svg>
+                                        <span>chintiadwiandini32@gmail.com</span>
+                                    </a>
+                                    <button id="copyAuthorEmailBtn" type="button" aria-label="Salin alamat email penulis" title="Salin email" class="inline-flex items-center justify-center p-2 -m-1 rounded-lg text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-teal-50 dark:hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Aksi Utama -->
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <a href="#jenis" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold bg-teal-600 hover:bg-teal-700 text-white shadow-md hover:shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500">
+                                <span>Jelajahi Jenis Kanker</span>
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                            </a>
+                            <a href="#pencegahan" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:border-teal-400 dark:hover:border-teal-600 hover:bg-teal-50/50 dark:hover:bg-slate-800 shadow-sm transition-all">
+                                <span>Panduan Pencegahan CERDIK</span>
+                            </a>
+                        </div>
+
+                        <!-- Sorotan Fakta Kunci -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                            <div class="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                                <div class="text-2xl font-extrabold text-teal-600 dark:text-teal-400">100+</div>
+                                <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Jenis kanker yang dikenali dalam dunia medis</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                                <div class="text-2xl font-extrabold text-sky-600 dark:text-sky-400">30–50%</div>
+                                <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Kasus dapat dicegah melalui pola hidup sehat</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                                <div class="text-2xl font-extrabold text-rose-500 dark:text-rose-400">Deteksi Dini</div>
+                                <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Meningkatkan peluang keberhasilan terapi</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Ilustrasi SVG Medis & Informasi Ringkas -->
+                    <div class="lg:col-span-5">
+                        <div class="relative bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xl p-6 sm:p-8">
+                            <!-- Ilustrasi SVG Kesadaran & Pertumbuhan Sel Sehat vs Abnormal -->
+                            <div class="w-full rounded-2xl bg-gradient-to-br from-teal-50 via-sky-50 to-rose-50/60 dark:from-slate-800 dark:via-slate-800/80 dark:to-slate-900 p-6 flex items-center justify-center">
+                                <svg class="w-full max-w-xs h-auto" viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi edukasi sel sehat dan pita kesadaran kanker">
+                                    <!-- Lingkaran latar dekoratif -->
+                                    <circle cx="160" cy="120" r="95" class="fill-teal-100/60 dark:fill-teal-900/30"></circle>
+                                    <circle cx="160" cy="120" r="68" class="fill-white/80 dark:fill-slate-900/70"></circle>
+                                    <!-- Molekul / Jaringan Sehat -->
+                                    <circle cx="72" cy="78" r="18" class="fill-teal-500/20 stroke-teal-500" stroke-width="2"></circle>
+                                    <circle cx="72" cy="78" r="7" class="fill-teal-500"></circle>
+                                    <circle cx="250" cy="162" r="22" class="fill-sky-500/20 stroke-sky-500" stroke-width="2"></circle>
+                                    <circle cx="250" cy="162" r="8" class="fill-sky-500"></circle>
+                                    <circle cx="242" cy="68" r="12" class="fill-rose-400/20 stroke-rose-400" stroke-width="2"></circle>
+                                    <circle cx="242" cy="68" r="4.5" class="fill-rose-400"></circle>
+                                    <circle cx="76" cy="176" r="10" class="fill-teal-400/25 stroke-teal-400" stroke-width="1.5"></circle>
+                                    <!-- Garis penghubung halus -->
+                                    <path d="M88 86 L122 106 M228 150 L196 132 M232 76 L195 98" class="stroke-slate-300 dark:stroke-slate-600" stroke-width="1.5" stroke-dasharray="4 4"></path>
+                                    <!-- Pita Kesadaran Besar -->
+                                    <path d="M160 128 C128 96 118 76 118 60 C118 39 136 28 160 28 C184 28 202 39 202 60 C202 76 192 96 160 128 Z" class="fill-teal-500/20 stroke-teal-600 dark:stroke-teal-400" stroke-width="5" stroke-linejoin="round"></path>
+                                    <path d="M148 118 L112 204 L132 204 L160 140" class="fill-teal-600 dark:fill-teal-400"></path>
+                                    <path d="M172 118 L208 204 L188 204 L160 140" class="fill-sky-600 dark:fill-sky-400"></path>
+                                    <path d="M148 118 C134 94 128 76 128 62 C128 47 142 38 160 38 C178 38 192 47 192 62 C192 76 186 94 172 118" class="stroke-rose-400" stroke-width="6" stroke-linecap="round"></path>
+                                    <!-- Ikon Plus Medis Kecil -->
+                                    <rect x="44" y="122" width="18" height="6" rx="3" class="fill-sky-400"></rect>
+                                    <rect x="50" y="116" width="6" height="18" rx="3" class="fill-sky-400"></rect>
+                                </svg>
+                            </div>
+
+                            <!-- Catatan Medis Singkat -->
+                            <div class="mt-5 flex items-start gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                                <span class="flex-shrink-0 w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 flex items-center justify-center">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                    </svg>
+                                </span>
+                                <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    <strong class="text-slate-900 dark:text-white font-semibold">Catatan Edukasi:</strong> Informasi di halaman ini bertujuan meningkatkan literasi kesehatan dan tidak menggantikan konsultasi atau diagnosis langsung dari dokter.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Tentang Kanker: Pengertian, Jinak vs Ganas, & Stadium Interaktif -->
+        <section id="tentang" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-teal-100 dark:bg-teal-900/50 text-teal-800 dark:text-teal-300 mb-3">Dasar Medis</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Apa Itu Penyakit Kanker?</h2>
+                <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Kanker adalah penyakit yang terjadi ketika sebagian sel tubuh mengalami perubahan genetik (mutasi) sehingga tumbuh dan membelah diri secara tidak terkendali, serta berpotensi merusak jaringan sehat di sekitarnya.
+                </p>
+            </div>
+
+            <!-- Perbandingan Tumor Jinak vs Tumor Ganas (Kanker) -->
+            <div class="grid md:grid-cols-2 gap-6 mb-14">
+                <!-- Kartu Tumor Jinak -->
+                <article class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Tumor Jinak (Benigna)</h3>
+                            <p class="text-sm text-emerald-600 dark:text-emerald-400 font-medium">Bukan kanker</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-1.5 w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></span>
+                            <span>Tumbuh secara perlahan dan umumnya memiliki batas jaringan yang jelas.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-1.5 w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></span>
+                            <span>Tidak menyebar (bermetastasis) ke organ tubuh lain yang jauh.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-1.5 w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></span>
+                            <span>Umumnya tidak tumbuh kembali setelah diangkat seluruhnya melalui operasi.</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Kartu Tumor Ganas -->
+                <article class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-rose-200/80 dark:border-rose-900/50 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-300 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
+                                <path d="M12 9v4"></path>
+                                <path d="M12 17h.01"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Tumor Ganas (Maligna)</h3>
+                            <p class="text-sm text-rose-600 dark:text-rose-400 font-medium">Bersifat kanker</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-1.5 w-2 h-2 rounded-full bg-rose-500 flex-shrink-0"></span>
+                            <span>Sel membelah lebih cepat, tidak teratur, dan dapat menyerang jaringan sekitar.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-1.5 w-2 h-2 rounded-full bg-rose-500 flex-shrink-0"></span>
+                            <span>Dapat menyebar melalui aliran darah atau sistem getah bening (metastasis).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-1.5 w-2 h-2 rounded-full bg-rose-500 flex-shrink-0"></span>
+                            <span>Memerlukan penanganan medis khusus sesuai jenis, lokasi, dan stadiumnya.</span>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+
+            <!-- Penjelajah Interaktif Stadium Kanker (0 - IV) -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 lg:p-10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Memahami Stadium Kanker (Interaktif)</h3>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1">Pilih tahapan di bawah ini untuk melihat gambaran umum luas penyebaran sel kanker.</p>
+                    </div>
+                    <span class="inline-flex items-center self-start md:self-auto px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Umumnya berdasarkan sistem TNM</span>
+                </div>
+
+                <!-- Tombol Pemilihan Stadium -->
+                <div id="stageButtons" class="grid grid-cols-5 gap-2 sm:gap-3 mb-6" role="tablist" aria-label="Pilihan stadium kanker">
+                    <!-- Dirender oleh JavaScript atau tombol statis yang terhubung -->
+                </div>
+
+                <!-- Bar Indikator Perkembangan -->
+                <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-6">
+                    <div id="stageProgressBar" class="h-full rounded-full transition-all duration-500 bg-teal-500 w-1/5"></div>
+                </div>
+
+                <!-- Panel Detail Stadium Terpilih -->
+                <div id="stageDetail" class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 p-5 sm:p-6 transition-all duration-300">
+                    <!-- Diisi dinamis oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Katalog Jenis-Jenis Kanker (Dengan Pencarian, Filter, & Modal Detail) -->
+        <section id="jenis" class="py-16 sm:py-24 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-300 mb-3">Ensiklopedia Ringkas</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Jenis-Jenis Kanker Umum</h2>
+                    <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
+                        Klik salah satu kartu untuk mempelajari faktor risiko, gejala khas, serta metode deteksi dini yang dianjurkan.
+                    </p>
+                </div>
+
+                <!-- Kontrol Pencarian & Filter Kategori -->
+                <div class="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between mb-8">
+                    <!-- Kolom Pencarian -->
+                    <div class="relative flex-1 max-w-md">
+                        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                        <input id="cancerSearchInput" type="search" placeholder="Cari jenis kanker (mis. payudara, paru, darah)..." aria-label="Cari jenis kanker" class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm sm:text-base text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 shadow-sm">
+                    </div>
+
+                    <!-- Tombol Filter Kategori -->
+                    <div id="cancerFilterChips" class="flex flex-wrap gap-2">
+                        <button type="button" data-filter="semua" class="filter-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-teal-600 text-white shadow-sm">Semua</button>
+                        <button type="button" data-filter="organ-dalam" class="filter-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-400">Organ Dalam</button>
+                        <button type="button" data-filter="reproduksi" class="filter-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-400">Kesehatan Reproduksi</button>
+                        <button type="button" data-filter="pencernaan" class="filter-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-400">Pencernaan</button>
+                        <button type="button" data-filter="darah" class="filter-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-400">Darah &amp; Kulit</button>
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Jenis Kanker -->
+                <div id="cancerGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    <!-- Dirender dinamis oleh JavaScript -->
+                </div>
+
+                <!-- Status Kosong Jika Pencarian Tidak Ditemukan -->
+                <div id="cancerEmptyState" class="hidden text-center py-12 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
+                    <p class="text-slate-600 dark:text-slate-300 font-medium">Jenis kanker yang Anda cari tidak ditemukan.</p>
+                    <button id="resetSearchBtn" type="button" class="mt-3 px-4 py-2 rounded-xl text-sm font-semibold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-900/40 hover:bg-teal-100 dark:hover:bg-teal-900/60 transition-colors">Tampilkan Semua</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Tanda Bahaya & Panduan Catatan Gejala untuk Konsultasi Dokter -->
+        <section id="gejala" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <!-- Penjelasan Gejala Umum -->
+                <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300">Waspada Dini</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Tanda &amp; Gejala yang Perlu Diperhatikan</h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Gejala berikut <strong>tidak selalu berarti kanker</strong>—banyak kondisi ringan memiliki keluhan serupa. Namun, apabila keluhan menetap lebih dari 2–3 minggu atau terasa makin berat, pemeriksaan dokter sangat dianjurkan.
+                    </p>
+
+                    <!-- Ringkasan & Salin Catatan Konsultasi -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-slate-900 dark:text-white">Catatan Kesiapan Konsultasi</span>
+                            <span id="selectedSymptomCount" class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 dark:bg-teal-900/50 text-teal-800 dark:text-teal-300">0 dipilih</span>
+                        </div>
+                        <p id="symptomSummaryText" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Centang keluhan di samping jika ada yang Anda atau keluarga alami, lalu salin sebagai pengingat saat berkonsultasi dengan dokter.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="copySymptomBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                                </svg>
+                                <span>Salin Catatan</span>
+                            </button>
+                            <button id="clearSymptomBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                                Bersihkan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daftar Interaktif Gejala Umum -->
+                <div class="lg:col-span-7">
+                    <div id="symptomChecklist" class="grid sm:grid-cols-2 gap-3.5">
+                        <!-- Dirender dinamis oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Pencegahan: Program CERDIK Kemenkes & Proteksi Tambahan -->
+        <section id="pencegahan" class="py-16 sm:py-24 bg-gradient-to-br from-teal-900 via-teal-800 to-sky-900 text-white relative overflow-hidden">
+            <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-teal-400/15 blur-3xl"></div>
+            <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-sky-400/15 blur-3xl"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/15 text-teal-100 mb-3">Gaya Hidup Sehat</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Cegah Kanker dengan Langkah <span class="text-teal-300">CERDIK</span></h2>
+                    <p class="mt-4 text-base sm:text-lg text-teal-100/90 leading-relaxed">
+                        Kementerian Kesehatan RI menganjurkan kebiasaan CERDIK untuk menurunkan risiko berbagai penyakit tidak menular, termasuk kanker.
+                    </p>
+                </div>
+
+                <!-- Grid Bento CERDIK (6 Kartu) -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+                    <!-- C -->
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-6 hover:bg-white/15 transition-colors">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-400/25 border border-teal-300/30 flex items-center justify-center text-2xl font-extrabold text-teal-200 mb-4">C</div>
+                        <h3 class="text-lg font-bold mb-2">Cek Kesehatan Rutin</h3>
+                        <p class="text-sm text-teal-100/85 leading-relaxed">Lakukan pemeriksaan berkala seperti SADARI/SADANIS untuk payudara, IVA/Pap smear untuk serviks, atau skrining sesuai usia dan riwayat keluarga.</p>
+                    </div>
+                    <!-- E -->
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-6 hover:bg-white/15 transition-colors">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-400/25 border border-sky-300/30 flex items-center justify-center text-2xl font-extrabold text-sky-200 mb-4">E</div>
+                        <h3 class="text-lg font-bold mb-2">Enyahkan Asap Rokok</h3>
+                        <p class="text-sm text-teal-100/85 leading-relaxed">Hindari merokok maupun paparan asap rokok orang lain. Tembakau merupakan faktor risiko utama kanker paru serta meningkatkan risiko kanker mulut, tenggorokan, dan lainnya.</p>
+                    </div>
+                    <!-- R -->
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-6 hover:bg-white/15 transition-colors">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-400/25 border border-emerald-300/30 flex items-center justify-center text-2xl font-extrabold text-emerald-200 mb-4">R</div>
+                        <h3 class="text-lg font-bold mb-2">Rajin Aktivitas Fisik</h3>
+                        <p class="text-sm text-teal-100/85 leading-relaxed">Usahakan bergerak aktif minimal 150 menit per minggu (misalnya jalan cepat, bersepeda, atau berenang) untuk menjaga berat badan ideal dan kebugaran imun.</p>
+                    </div>
+                    <!-- D -->
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-6 hover:bg-white/15 transition-colors">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-400/25 border border-amber-300/30 flex items-center justify-center text-2xl font-extrabold text-amber-200 mb-4">D</div>
+                        <h3 class="text-lg font-bold mb-2">Diet Seimbang</h3>
+                        <p class="text-sm text-teal-100/85 leading-relaxed">Perbanyak sayur, buah, dan serat alami. Batasi daging olahan, makanan tinggi garam/gula/lemak jenuh, serta hindari konsumsi alkohol.</p>
+                    </div>
+                    <!-- I -->
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-6 hover:bg-white/15 transition-colors">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-400/25 border border-indigo-300/30 flex items-center justify-center text-2xl font-extrabold text-indigo-200 mb-4">I</div>
+                        <h3 class="text-lg font-bold mb-2">Istirahat Cukup</h3>
+                        <p class="text-sm text-teal-100/85 leading-relaxed">Tidur berkualitas selama 7–8 jam setiap malam membantu proses perbaikan sel tubuh dan menjaga keseimbangan hormon serta daya tahan tubuh.</p>
+                    </div>
+                    <!-- K -->
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-6 hover:bg-white/15 transition-colors">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-400/25 border border-rose-300/30 flex items-center justify-center text-2xl font-extrabold text-rose-200 mb-4">K</div>
+                        <h3 class="text-lg font-bold mb-2">Kelola Stres</h3>
+                        <p class="text-sm text-teal-100/85 leading-relaxed">Luangkan waktu untuk relaksasi, hobi positif, dukungan keluarga, serta aktivitas sosial agar stres tidak mendorong kebiasaan hidup yang kurang sehat.</p>
+                    </div>
+                </div>
+
+                <!-- Perlindungan Medis Tambahan (Vaksinasi & Paparan UV/Karsinogen) -->
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div class="bg-white/10 border border-white/15 rounded-2xl p-5 flex items-start gap-4">
+                        <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-teal-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m18 2 4 4"></path>
+                                <path d="m17 7 3-3"></path>
+                                <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"></path>
+                                <path d="m9 11 4 4"></path>
+                                <path d="m5 19-3 3"></path>
+                                <path d="m14 4 6 6"></path>
+                            </svg>
+                        </span>
+                        <div>
+                            <h4 class="font-bold text-base">Vaksinasi Pencegahan</h4>
+                            <p class="text-sm text-teal-100/85 mt-1">Vaksin <strong>HPV</strong> membantu mencegah kanker serviks, dan vaksin <strong>Hepatitis B</strong> membantu menurunkan risiko kanker hati kronis.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-2xl p-5 flex items-start gap-4">
+                        <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                            </svg>
+                        </span>
+                        <div>
+                            <h4 class="font-bold text-base">Proteksi Sinar UV &amp; Polusi</h4>
+                            <p class="text-sm text-teal-100/85 mt-1">Gunakan tabir surya dan pelindung saat terpapar sinar matahari terik, serta gunakan alat pelindung diri bila bekerja dengan bahan kimia berbahaya.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Pilihan Pengobatan Medis (Tab Interaktif) -->
+        <section id="pengobatan" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-300 mb-3">Terapi Medis</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Metode Pengobatan Kanker</h2>
+                <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
+                    Rencana pengobatan bersifat individual dan ditentukan oleh tim dokter multidisiplin berdasarkan jenis kanker, stadium, dan kondisi kesehatan pasien.
+                </p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 lg:p-8">
+                <!-- Daftar Tab Metode Pengobatan -->
+                <div id="treatmentTabs" class="flex flex-wrap gap-2 pb-5 border-b border-slate-200 dark:border-slate-800" role="tablist" aria-label="Pilihan metode pengobatan kanker">
+                    <!-- Dirender oleh JavaScript -->
+                </div>
+
+                <!-- Konten Tab Pengobatan -->
+                <div id="treatmentContent" class="pt-6 animate-fade-in">
+                    <!-- Dirender oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Mitos vs Fakta -->
+        <section id="mitos" class="py-16 sm:py-24 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 mb-3">Cek Fakta</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Mitos vs Fakta Seputar Kanker</h2>
+                    <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
+                        Meluruskan informasi keliru membantu pasien dan keluarga mengambil keputusan yang tepat dan aman.
+                    </p>
+                </div>
+
+                <div id="mythFactList" class="space-y-4">
+                    <!-- Dirender dinamis oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian FAQ & Rujukan Informasi Resmi -->
+        <section id="sumber" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10">
+                <!-- FAQ Accordion -->
+                <div class="lg:col-span-7">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-teal-100 dark:bg-teal-900/50 text-teal-800 dark:text-teal-300 mb-3">Tanya Jawab</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6">Pertanyaan yang Sering Diajukan</h2>
+                    <div id="faqList" class="space-y-3">
+                        <!-- Dirender dinamis oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Lembaga & Rujukan Tepercaya -->
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-300">Rujukan Resmi</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Ke Mana Mencari Bantuan &amp; Informasi?</h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                        Untuk pemeriksaan awal, Anda dapat mengunjungi <strong>Puskesmas</strong>, <strong>klinik</strong>, atau <strong>dokter spesialis</strong> terdekat. Berikut beberapa institusi kesehatan tepercaya:
+                    </p>
+
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-start gap-3.5">
+                            <span class="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300 flex items-center justify-center flex-shrink-0 font-bold text-sm">RI</span>
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Kementerian Kesehatan RI (Kemenkes)</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Portal informasi resmi program pencegahan, skrining nasional, dan edukasi kesehatan masyarakat.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-start gap-3.5">
+                            <span class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 flex items-center justify-center flex-shrink-0 font-bold text-sm">RS</span>
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">RS Kanker Dharmais</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Pusat Kanker Nasional di Indonesia yang menyediakan layanan komprehensif dan edukasi onkologi.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-start gap-3.5">
+                            <span class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 flex items-center justify-center flex-shrink-0 font-bold text-sm">YKI</span>
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Yayasan Kanker Indonesia (YKI)</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Organisasi sosial untuk layanan promotif, deteksi dini, serta pendampingan pasien dan keluarga.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-start gap-3.5">
+                            <span class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 flex items-center justify-center flex-shrink-0 font-bold text-xs">WHO</span>
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">World Health Organization (WHO)</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Rujukan ilmiah global terkait epidemiologi, pencegahan, dan pedoman penanganan kanker.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-sky-600 text-white">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 13.5c-2.8-3.2-4.5-5.6-4.5-7.8A4.5 4.5 0 0 1 12 2a4.5 4.5 0 0 1 4.5 3.7c0 2.2-1.7 4.6-4.5 7.8Z"></path>
+                                <path d="M12 13.5 7.5 21"></path>
+                                <path d="M12 13.5 16.5 21"></path>
+                            </svg>
+                        </span>
+                        <span class="text-lg font-extrabold text-white">Peduli<span class="text-teal-400">Kanker</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Halaman edukasi publik untuk membantu masyarakat memahami penyakit kanker secara ilmiah, tenang, dan empatik.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Navigasi Cepat</h3>
+                    <ul class="grid grid-cols-2 gap-2 text-sm">
+                        <li><a href="#tentang" class="hover:text-teal-400 transition-colors">Tentang Kanker</a></li>
+                        <li><a href="#jenis" class="hover:text-teal-400 transition-colors">Jenis Kanker</a></li>
+                        <li><a href="#gejala" class="hover:text-teal-400 transition-colors">Tanda &amp; Gejala</a></li>
+                        <li><a href="#pencegahan" class="hover:text-teal-400 transition-colors">Pencegahan</a></li>
+                        <li><a href="#pengobatan" class="hover:text-teal-400 transition-colors">Pengobatan</a></li>
+                        <li><a href="#mitos" class="hover:text-teal-400 transition-colors">Mitos &amp; Fakta</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Penyangkalan Medis</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Seluruh konten disusun untuk tujuan edukasi umum semata dan tidak dimaksudkan sebagai pengganti saran medis profesional, diagnosis, atau perawatan dokter.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 text-center sm:text-left">
+                <p>
+                    &copy; <span id="currentYear">2026</span> PeduliKanker — Ditulis oleh <span class="font-semibold text-slate-200">Chintia Dwi Andini</span>
+                    (<a href="mailto:chintiadwiandini32@gmail.com" class="text-teal-400 hover:text-teal-300 hover:underline transition-colors break-all">chintiadwiandini32@gmail.com</a>).
+                </p>
+                <p>Tetap jaga kesehatan dan lakukan pemeriksaan dini secara rutin.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Jenis Kanker -->
+    <div id="cancerModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <!-- Latar Belakang Gelap (Backdrop) -->
+        <div id="modalBackdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Kotak Dialog Modal -->
+        <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl animate-slide-up">
+            <!-- Header Modal -->
+            <div class="sticky top-0 z-10 flex items-start justify-between gap-4 p-6 pb-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-3.5">
+                    <div id="modalIconWrap" class="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0"></div>
+                    <div>
+                        <span id="modalCategoryBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold mb-1"></span>
+                        <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-tight"></h3>
+                    </div>
+                </div>
+                <button id="closeModalBtn" type="button" aria-label="Tutup jendela detail" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" x2="6" y1="6" y2="18"></line>
+                        <line x1="6" x2="18" y1="6" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Isi Modal -->
+            <div id="modalBody" class="p-6 space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                <!-- Diisi dinamis oleh JavaScript -->
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="p-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/80 dark:bg-slate-800/40 rounded-b-3xl">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Konsultasikan keluhan dan jadwal skrining dengan tenaga medis.</p>
+                <button id="closeModalFooterBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white transition-colors">Mengerti</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tombol Kembali ke Atas -->
+    <button id="backToTopBtn" type="button" aria-label="Kembali ke bagian atas halaman" class="fixed bottom-5 right-5 z-40 hidden items-center justify-center w-12 h-12 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white shadow-lg hover:shadow-xl transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"></path>
+        </svg>
+    </button>
+
+    <!-- Notifikasi Toast (Pengganti alert() yang ramah pengguna) -->
+    <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-xl border border-slate-700 dark:border-slate-200 max-w-[90vw]">
+        <svg class="w-4 h-4 text-teal-400 dark:text-teal-600 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+        <span id="toastMessage">Pesan notifikasi</span>
+    </div>
+
+    <!-- Logika Interaktif JavaScript -->
+    <script>
+        (function () {
+            'use strict';
+
+            // =========================================================================
+            // DATA EDUKASI KANKER
+            // =========================================================================
+
+            // Data interaktif stadium kanker (0 - IV)
+            const STAGES_DATA = [
+                {
+                    code: '0',
+                    label: 'Stadium 0',
+                    title: 'Karsinoma in Situ (Pra-Kanker)',
+                    summary: 'Sel abnormal ditemukan hanya pada lapisan jaringan tempat sel tersebut pertama kali tumbuh dan belum menyebar ke jaringan sekitar.',
+                    widthClass: 'w-[20%]',
+                    barColor: 'bg-emerald-500',
+                    badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300',
+                    guidance: 'Pada tahap ini, penanganan medis umumnya sangat efektif dan peluang kesembuhan sangat tinggi.'
+                },
+                {
+                    code: 'I',
+                    label: 'Stadium I',
+                    title: 'Tahap Awal / Terlokalisasi',
+                    summary: 'Ukuran tumor masih relatif kecil dan hanya terbatas di organ asalnya. Belum menyebar ke kelenjar getah bening atau organ lain.',
+                    widthClass: 'w-[40%]',
+                    barColor: 'bg-teal-500',
+                    badgeClass: 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300',
+                    guidance: 'Deteksi dini pada stadium ini membuat opsi perawatan lebih terarah dengan tingkat keberhasilan tinggi.'
+                },
+                {
+                    code: 'II',
+                    label: 'Stadium II',
+                    title: 'Lokal Lebih Luas',
+                    summary: 'Ukuran tumor lebih besar dibandingkan Stadium I atau mulai menembus jaringan di sekitarnya, dan pada beberapa kasus mulai melibatkan kelenjar getah bening terdekat.',
+                    widthClass: 'w-[60%]',
+                    barColor: 'bg-sky-500',
+                    badgeClass: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300',
+                    guidance: 'Dokter sering mengombinasikan pembedahan dengan terapi tambahan untuk memaksimalkan hasil.'
+                },
+                {
+                    code: 'III',
+                    label: 'Stadium III',
+                    title: 'Lokal Lanjut (Regional)',
+                    summary: 'Kanker telah tumbuh lebih besar, menyebar lebih jauh ke jaringan sekitar, atau telah mencapai beberapa kelenjar getah bening di area regional.',
+                    widthClass: 'w-[80%]',
+                    barColor: 'bg-amber-500',
+                    badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300',
+                    guidance: 'Membutuhkan rencana terapi terpadu multidisiplin (seperti kemoterapi, radioterapi, dan/atau operasi).'
+                },
+                {
+                    code: 'IV',
+                    label: 'Stadium IV',
+                    title: 'Tahap Lanjut (Metastasis)',
+                    summary: 'Sel kanker telah menyebar melalui aliran darah atau sistem limfatik ke organ tubuh lain yang letaknya jauh dari lokasi asal tumor.',
+                    widthClass: 'w-full',
+                    barColor: 'bg-rose-500',
+                    badgeClass: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300',
+                    guidance: 'Fokus terapi adalah mengendalikan pertumbuhan kanker, memperpanjang harapan hidup, serta menjaga kualitas hidup pasien sebaik mungkin.'
+                }
+            ];
+
+            // Data katalog jenis kanker utama
+            const CANCERS_DATA = [
+                {
+                    id: 'payudara',
+                    name: 'Kanker Payudara',
+                    category: 'reproduksi',
+                    categoryLabel: 'Kesehatan Reproduksi',
+                    ribbonColor: 'text-rose-500 bg-rose-100 dark:bg-rose-900/40 dark:text-rose-300',
+                    badgeColor: 'bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300',
+                    shortDesc: 'Pertumbuhan sel abnormal di jaringan payudara; dapat terjadi pada wanita maupun (jarang) pria.',
+                    overview: 'Kanker payudara merupakan salah satu jenis kanker yang paling sering ditemui. Pemeriksaan rutin sangat membantu mendeteksi benjolan atau perubahan jaringan sejak tahap awal.',
+                    risks: ['Riwayat keluarga atau mutasi gen tertentu (mis. BRCA)', 'Bertambahnya usia dan faktor hormonal', 'Gaya hidup kurang aktif, obesitas, atau konsumsi alkohol', 'Paparan radiasi di area dada sebelumnya'],
+                    symptoms: ['Benjolan baru di payudara atau ketiak', 'Perubahan bentuk, ukuran, atau tekstur kulit (seperti kulit jeruk)', 'Puting tertarik ke dalam atau keluar cairan tidak wajar', 'Nyeri atau ruam menetap pada area payudara/puting'],
+                    screening: 'Pemeriksaan Payudara Sendiri (SADARI) setiap bulan, pemeriksaan klinis (SADANIS) oleh tenaga medis, USG payudara, atau mamografi sesuai rekomendasi usia.'
+                },
+                {
+                    id: 'serviks',
+                    name: 'Kanker Serviks',
+                    category: 'reproduksi',
+                    categoryLabel: 'Kesehatan Reproduksi',
+                    ribbonColor: 'text-teal-600 bg-teal-100 dark:bg-teal-900/40 dark:text-teal-300',
+                    badgeColor: 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300',
+                    shortDesc: 'Kanker pada leher rahim yang sangat erat kaitannya dengan infeksi virus HPV jangka panjang.',
+                    overview: 'Kanker serviks adalah salah satu kanker yang paling dapat dicegah melalui kombinasi vaksinasi HPV dan skrining leher rahim secara berkala.',
+                    risks: ['Infeksi persisten Human Papillomavirus (HPV) tipe risiko tinggi', 'Belum melakukan skrining rutin (IVA / Pap smear)', 'Kebiasaan merokok dan penurunan daya tahan tubuh', 'Faktor usia dan riwayat infeksi menular seksual'],
+                    symptoms: ['Perdarahan vagina di luar siklus haid atau setelah berhubungan intim', 'Keputihan tidak biasa yang berbau atau bercampur darah', 'Nyeri panggul atau nyeri punggung bawah yang menetap', 'Sering merasa lelah atau penurunan berat badan'],
+                    screening: 'Vaksinasi HPV, pemeriksaan Inspeksi Visual Asam Asetat (IVA), tes Pap smear, atau tes HPV DNA secara berkala sesuai panduan dokter.'
+                },
+                {
+                    id: 'paru',
+                    name: 'Kanker Paru-paru',
+                    category: 'organ-dalam',
+                    categoryLabel: 'Organ Dalam',
+                    ribbonColor: 'text-sky-600 bg-sky-100 dark:bg-sky-900/40 dark:text-sky-300',
+                    badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300',
+                    shortDesc: 'Pertumbuhan sel ganas pada jaringan paru yang sering berkaitan dengan asap rokok dan polusi.',
+                    overview: 'Kanker paru sering kali baru menimbulkan gejala jelas setelah berkembang lebih lanjut. Menghindari rokok adalah langkah pencegahan paling efektif.',
+                    risks: ['Merokok aktif maupun menjadi perokok pasif', 'Paparan polusi udara berat, gas radon, atau asbes', 'Riwayat penyakit paru kronis sebelumnya', 'Riwayat kanker paru dalam keluarga'],
+                    symptoms: ['Batuk terus-menerus yang tidak membaik atau makin berat', 'Batuk berdarah meski sedikit', 'Sesak napas, mengi, atau nyeri dada saat bernapas dalam', 'Suara serak berkepanjangan dan penurunan berat badan'],
+                    screening: 'Konsultasi dokter untuk evaluasi faktor risiko; pada kelompok risiko tinggi dokter dapat mempertimbangkan pemeriksaan pencitraan seperti Low-Dose CT scan.'
+                },
+                {
+                    id: 'kolorektal',
+                    name: 'Kanker Kolorektal',
+                    category: 'pencernaan',
+                    categoryLabel: 'Pencernaan',
+                    ribbonColor: 'text-indigo-600 bg-indigo-100 dark:bg-indigo-900/40 dark:text-indigo-300',
+                    badgeColor: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300',
+                    shortDesc: 'Kanker pada usus besar (kolon) atau rektum yang kerap bermula dari polip jinak.',
+                    overview: 'Polip di usus besar dapat tumbuh bertahun-tahun sebelum berpotensi berubah menjadi kanker, sehingga skrining rutin dapat mencegah perkembangan penyakit ini.',
+                    risks: ['Usia di atas 45–50 tahun atau riwayat keluarga/polip usus', 'Pola makan rendah serat serta tinggi daging olahan/merah', 'Kurang aktivitas fisik dan obesitas', 'Merokok serta konsumsi alkohol'],
+                    symptoms: ['Perubahan pola buang air besar (diare atau sembelit menetap)', 'Terdapat darah pada tinja (merah segar atau gelap)', 'Perut terasa kram, kembung, atau tidak tuntas saat BAB', 'Lemas akibat anemia dan berat badan turun tanpa sebab'],
+                    screening: 'Tes darah samar tinja (FOBT/FIT) serta kolonoskopi sesuai jadwal yang direkomendasikan dokter.'
+                },
+                {
+                    id: 'hati',
+                    name: 'Kanker Hati',
+                    category: 'pencernaan',
+                    categoryLabel: 'Pencernaan',
+                    ribbonColor: 'text-emerald-600 bg-emerald-100 dark:bg-emerald-900/40 dark:text-emerald-300',
+                    badgeColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300',
+                    shortDesc: 'Kerusakan jaringan hati akibat pertumbuhan sel ganas, sering didahului peradangan kronis.',
+                    overview: 'Hati memiliki fungsi vital untuk menyaring racun dan mencerna nutrisi. Menjaga hati dari infeksi virus hepatitis dan alkohol sangat krusial.',
+                    risks: ['Infeksi kronis Hepatitis B atau Hepatitis C', 'Sirosis hati akibat perlemakan hati berat atau alkohol', 'Paparan aflatoksin pada bahan pangan berjamur', 'Diabetes tipe 2 dan obesitas'],
+                    symptoms: ['Kulit dan bagian putih mata tampak menguning (ikterus)', 'Perut kanan atas terasa nyeri, penuh, atau bengkak', 'Mual, kehilangan nafsu makan, dan cepat kenyang', 'Berat badan turun dan mudah merasa lelah'],
+                    screening: 'Imunisasi Hepatitis B, pengobatan dini infeksi hepatitis kronis, serta USG hati dan pemeriksaan darah (AFP) bagi pasien berisiko tinggi.'
+                },
+                {
+                    id: 'prostat',
+                    name: 'Kanker Prostat',
+                    category: 'reproduksi',
+                    categoryLabel: 'Kesehatan Reproduksi',
+                    ribbonColor: 'text-cyan-600 bg-cyan-100 dark:bg-cyan-900/40 dark:text-cyan-300',
+                    badgeColor: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/50 dark:text-cyan-300',
+                    shortDesc: 'Kanker pada kelenjar prostat pria yang umumnya berkembang perlahan seiring bertambahnya usia.',
+                    overview: 'Banyak kasus kanker prostat ditemukan pada pria usia lanjut dan dapat terpantau dengan baik bila terdeteksi lebih awal.',
+                    risks: ['Usia lanjut (umumnya di atas 50 tahun)', 'Riwayat ayah atau saudara laki-laki dengan kanker prostat', 'Pola makan tinggi lemak jenuh dan obesitas'],
+                    symptoms: ['Sulit memulai buang air kecil atau aliran urine melemah', 'Sering buang air kecil, terutama di malam hari', 'Nyeri atau rasa panas saat buang air kecil', 'Terdapat darah pada urine atau nyeri punggung bawah'],
+                    screening: 'Diskusikan dengan dokter mengenai pemeriksaan PSA (Prostate-Specific Antigen) dan pemeriksaan fisik prostat.'
+                },
+                {
+                    id: 'leukemia',
+                    name: 'Leukemia (Kanker Darah)',
+                    category: 'darah',
+                    categoryLabel: 'Darah & Kulit',
+                    ribbonColor: 'text-amber-600 bg-amber-100 dark:bg-amber-900/40 dark:text-amber-300',
+                    badgeColor: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300',
+                    shortDesc: 'Kanker pada jaringan pembentuk darah seperti sumsum tulang dan sistem limfatik.',
+                    overview: 'Leukemia memicu produksi sel darah putih abnormal dalam jumlah berlebih sehingga mengganggu fungsi normal sel darah merah, trombosit, dan daya tahan tubuh.',
+                    risks: ['Paparan bahan kimia industri tertentu (mis. benzena) atau radiasi tinggi', 'Riwayat kemoterapi atau radioterapi tertentu sebelumnya', 'Kelainan genetik tertentu dan kebiasaan merokok'],
+                    symptoms: ['Mudah lelah, pucat, dan sesak akibat kurang darah', 'Sering mengalami demam atau infeksi berulang', 'Mudah memar, mimisan, atau gusi berdarah tanpa sebab jelas', 'Nyeri tulang/sendi dan pembengkakan kelenjar getah bening'],
+                    screening: 'Tidak ada skrining rutin umum; segera lakukan pemeriksaan darah lengkap (CBC) bila gejala menetap atau mencurigakan.'
+                },
+                {
+                    id: 'kulit',
+                    name: 'Kanker Kulit',
+                    category: 'darah',
+                    categoryLabel: 'Darah & Kulit',
+                    ribbonColor: 'text-slate-700 bg-slate-200 dark:bg-slate-800 dark:text-slate-200',
+                    badgeColor: 'bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200',
+                    shortDesc: 'Pertumbuhan sel abnormal pada kulit, sering dipicu paparan sinar ultraviolet (UV) berlebih.',
+                    overview: 'Kanker kulit (seperti karsinoma sel basal, skuamosa, dan melanoma) sering kali dapat dikenali lebih awal melalui pengamatan rutin perubahan pada kulit.',
+                    risks: ['Paparan sinar matahari terik berulang tanpa pelindung UV', 'Riwayat luka bakar matahari parah', 'Banyak tahi lalat tidak biasa atau riwayat keluarga', 'Daya tahan tubuh yang lemah'],
+                    symptoms: ['Luka atau koreng pada kulit yang tak kunjung sembuh', 'Tahi lalat berubah ukuran, bentuk tidak simetris, atau warna beragam (prinsip ABCDE)', 'Bercak baru yang gatal, mudah berdarah, atau berkerak'],
+                    screening: 'Pemeriksaan kulit mandiri secara berkala menggunakan prinsip ABCDE (Asimetri, Batas, Warna, Diameter, Evolusi) serta evaluasi ke dokter kulit.'
+                }
+            ];
+
+            // Data daftar periksa gejala umum
+            const SYMPTOMS_DATA = [
+                { id: 'benjolan', title: 'Benjolan atau Pembengkakan Baru', desc: 'Teraba di payudara, leher, ketiak, selangkangan, atau area tubuh lain.' },
+                { id: 'bb-turun', title: 'Berat Badan Turun Tanpa Sebab', desc: 'Penurunan signifikan tanpa perubahan pola makan atau olahraga.' },
+                { id: 'luka', title: 'Luka Tidak Kunjung Sembuh', desc: 'Sariawan atau luka kulit yang menetap lebih dari 2–3 minggu.' },
+                { id: 'perdarahan', title: 'Perdarahan Tidak Wajar', desc: 'Misalnya batuk berdarah, darah dalam tinja/urine, atau perdarahan di luar haid.' },
+                { id: 'batuk', title: 'Batuk Kronis atau Suara Serak', desc: 'Batuk menetap lebih dari beberapa minggu atau perubahan suara.' },
+                { id: 'bab-bak', title: 'Perubahan Pola BAB atau BAK', desc: 'Sembelit/diare berkepanjangan atau gangguan aliran buang air kecil.' },
+                { id: 'menelan', title: 'Kesulitan Menelan / Gangguan Cerna', desc: 'Rasa mengganjal saat menelan atau nyeri ulu hati yang terus berulang.' },
+                { id: 'tahi-lalat', title: 'Perubahan pada Tahi Lalat', desc: 'Ukuran membesar, tepi tidak rata, warna berubah, atau mudah berdarah.' }
+            ];
+
+            // Data metode pengobatan modern
+            const TREATMENTS_DATA = [
+                {
+                    id: 'operasi',
+                    label: 'Pembedahan',
+                    title: 'Pembedahan (Operasi)',
+                    role: 'Tujuan Utama: Mengangkat jaringan tumor secara langsung',
+                    desc: 'Salah satu metode paling umum untuk tumor padat yang masih terlokalisasi. Dokter bedah onkologi mengangkat tumor beserta sedikit jaringan sehat di sekitarnya untuk menurunkan risiko sel tertinggal.',
+                    notes: ['Dapat digunakan sebagai terapi utama, pengurang massa tumor, maupun biopsi diagnostik.', 'Sering dipadukan dengan teknik minimal invasif (laparoskopi) bila sesuai kondisi medis.', 'Pemulihan bergantung pada lokasi organ dan luas operasi.']
+                },
+                {
+                    id: 'kemo',
+                    label: 'Kemoterapi',
+                    title: 'Kemoterapi',
+                    role: 'Tujuan Utama: Menghentikan pembelahan sel kanker di seluruh tubuh',
+                    desc: 'Menggunakan obat-obatan khusus (melalui infus atau obat minum) yang menargetkan sel-sel yang membelah dengan cepat. Efektif untuk menangani kanker yang telah menyebar atau mencegah kekambuhan.',
+                    notes: ['Diberikan dalam beberapa siklus agar tubuh memiliki waktu pemulihan.', 'Efek samping sementara seperti mual, kelelahan, atau rambut rontok kini jauh lebih terkendali dengan obat pendamping.', 'Dokter akan memantau hasil darah secara rutin di tiap siklus.']
+                },
+                {
+                    id: 'radio',
+                    label: 'Radioterapi',
+                    title: 'Radioterapi (Terapi Radiasi)',
+                    role: 'Tujuan Utama: Menghancurkan sel kanker di area tertentu secara terfokus',
+                    desc: 'Memanfaatkan energi tinggi (sinar-X atau partikel tertentu) yang diarahkan secara presisi ke lokasi tumor untuk merusak DNA sel kanker sambil meminimalkan paparan ke jaringan sehat.',
+                    notes: ['Prosedur biasanya tidak menimbulkan rasa sakit saat berlangsung.', 'Dapat dilakukan sebelum operasi (mengecilkan tumor) atau sesudahnya (membersihkan sisa sel).', 'Juga sangat bermanfaat untuk meredakan nyeri pada kanker stadium lanjut.']
+                },
+                {
+                    id: 'target',
+                    label: 'Terapi Target',
+                    title: 'Terapi Target (Targeted Therapy)',
+                    role: 'Tujuan Utama: Menyerang jalur molekuler spesifik pada sel kanker',
+                    desc: 'Bekerja secara lebih spesifik dengan menghambat protein, gen, atau pembuluh darah tertentu yang dibutuhkan sel kanker untuk tumbuh dan bertahan hidup.',
+                    notes: ['Membutuhkan pemeriksaan profil molekuler/genetik tumor terlebih dahulu.', 'Umumnya memiliki efek samping berbeda dan sering lebih ringan dibanding kemoterapi konvensional.', 'Digunakan pada berbagai kanker seperti payudara (HER2+), paru (EGFR+), dan lainnya.']
+                },
+                {
+                    id: 'imuno',
+                    label: 'Imunoterapi',
+                    title: 'Imunoterapi',
+                    role: 'Tujuan Utama: Memberdayakan sistem kekebalan tubuh sendiri',
+                    desc: 'Membantu sel-sel imun tubuh mengenali serta menyerang sel kanker secara lebih efektif, misalnya dengan melepas "rem" imun yang sebelumnya dimanfaatkan sel kanker untuk bersembunyi.',
+                    notes: ['Telah menjadi terobosan penting pada melanoma, kanker paru tertentu, dan berbagai jenis lainnya.', 'Reaksi respons dan efek samping dipantau ketat oleh tim onkologi.']
+                },
+                {
+                    id: 'paliatif',
+                    label: 'Perawatan Paliatif',
+                    title: 'Perawatan Paliatif & Dukungan Holistik',
+                    role: 'Tujuan Utama: Menjaga kenyamanan dan kualitas hidup pasien serta keluarga',
+                    desc: 'Bukan hanya untuk tahap akhir, perawatan paliatif dapat diberikan sejak awal diagnosis guna meredakan nyeri, mual, kecemasan, serta menyediakan dukungan nutrisi dan psikologis.',
+                    notes: ['Melibatkan dokter, perawat, ahli gizi, psikolog, dan dukungan keluarga.', 'Membantu pasien menjalani pengobatan dengan lebih tenang dan bermartabat.']
+                }
+            ];
+
+            // Data Mitos vs Fakta
+            const MYTH_FACT_DATA = [
+                {
+                    myth: 'Penyakit kanker bisa menular melalui sentuhan, udara, atau berbagi alat makan.',
+                    fact: 'Kanker sama sekali TIDAK menular. Anda aman mendampingi, memeluk, dan merawat pasien kanker. Hal yang dapat menular hanyalah beberapa infeksi virus pemicu risiko jangka panjang (seperti HPV atau Hepatitis B), bukan kankernya.'
+                },
+                {
+                    myth: 'Tindakan biopsi atau operasi justru membuat sel kanker menyebar ke seluruh tubuh.',
+                    fact: 'Biopsi adalah standar medis aman untuk memastikan jenis sel dan menentukan pengobatan paling tepat. Menunda biopsi karena takut menyebar justru berisiko membuat penyakit terlambat ditangani.'
+                },
+                {
+                    myth: 'Konsumsi gula secara langsung menyebabkan kanker tumbuh seketika.',
+                    fact: 'Semua sel tubuh—baik sel sehat maupun sel kanker—menggunakan glukosa sebagai energi. Menghindari gula berlebih tetap penting untuk mencegah obesitas dan menjaga metabolisme, namun tidak makan gula saja tidak bisa menyembuhkan kanker.'
+                },
+                {
+                    myth: 'Ramuan herbal saja sudah cukup untuk menggantikan pengobatan medis kanker.',
+                    fact: 'Hingga saat ini belum ada bukti ilmiah kuat yang menyatakan ramuan herbal tunggal dapat menyembuhkan kanker. Jika ingin mengonsumsi suplemen/herbal pendamping, wajib berkonsultasi ke dokter agar tidak berinteraksi dengan obat terapi.'
+                },
+                {
+                    myth: 'Diagnosis kanker selalu berarti tidak ada harapan kesembuhan.',
+                    fact: 'Kemajuan deteksi dini dan terapi modern membuat banyak jenis kanker dapat disembuhkan sepenuhnya—terutama di stadium awal—atau dikendalikan dalam jangka panjang dengan kualitas hidup yang baik.'
+                }
+            ];
+
+            // Data FAQ
+            const FAQ_DATA = [
+                {
+                    q: 'Apakah kanker selalu disebabkan oleh faktor keturunan?',
+                    a: 'Tidak selalu. Sebagian besar kasus kanker berkembang akibat kombinasi usia, paparan lingkungan, gaya hidup (seperti merokok, pola makan, kurang gerak), atau infeksi kronis tertentu. Hanya sebagian kecil kasus yang berkaitan langsung dengan mutasi gen bawaan keluarga.'
+                },
+                {
+                    q: 'Kapan waktu terbaik untuk melakukan skrining kanker?',
+                    a: 'Tergantung jenis kanker, usia, dan faktor risiko masing-masing. Misalnya, SADARI dapat mulai dilakukan sejak dewasa muda, skrining kanker serviks bagi wanita yang sudah aktif secara seksual, dan skrining usus besar umumnya dianjurkan mulai usia 45–50 tahun (atau lebih awal jika ada riwayat keluarga).'
+                },
+                {
+                    q: 'Dokter spesialis apa yang menangani penyakit kanker?',
+                    a: 'Sebagai langkah awal, Anda bisa memeriksakan diri ke dokter umum di Puskesmas atau klinik. Bila diperlukan evaluasi lebih lanjut, pasien akan dirujuk ke dokter spesialis sesuai organ atau dokter spesialis onkologi (bedah onkologi, hematologi-onkologi medik, atau onkologi radiasi).'
+                },
+                {
+                    q: 'Bagaimana cara terbaik mendukung anggota keluarga yang sedang menjalani terapi kanker?',
+                    a: 'Dengarkan keluhan tanpa menghakimi, temani saat jadwal kontrol bila memungkinkan, bantu aktivitas harian, dan dorong pasien untuk mengikuti rencana medis serta menjaga asupan nutrisi seimbang.'
+                }
+            ];
+
+            // =========================================================================
+            // UTILITAS & KOMPONEN UI
+            // =========================================================================
+
+            let toastTimer = null;
+
+            /**
+             * Menampilkan notifikasi toast di bagian bawah layar (pengganti alert)
+             * @param {string} message - Pesan yang ingin ditampilkan
+             */
+            function showToast(message) {
+                const toast = document.getElementById('toastNotification');
+                const toastMsg = document.getElementById('toastMessage');
+                if (!toast || !toastMsg) return;
+
+                toastMsg.textContent = message;
+                toast.classList.remove('hidden');
+                toast.classList.add('flex');
+
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('flex');
+                }, 3200);
+            }
+
+            /**
+             * Menyalin teks ke papan klip menggunakan document.execCommand('copy')
+             * agar kompatibel penuh di dalam iframe maupun berbagai peramban.
+             * @param {string} text - Teks yang akan disalin
+             * @returns {boolean} Status keberhasilan penyalinan
+             */
+            function copyTextSafely(text) {
+                try {
+                    const textArea = document.createElement('textarea');
+                    textArea.value = text;
+                    textArea.setAttribute('readonly', '');
+                    textArea.style.position = 'fixed';
+                    textArea.style.left = '-9999px';
+                    textArea.style.top = '0';
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    const successful = document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    return successful;
+                } catch (err) {
+                    console.error('Gagal menyalin teks:', err);
+                    return false;
+                }
+            }
+
+            /**
+             * Mengembalikan elemen HTML ikon pita SVG sederhana
+             * @returns {string} Markup SVG
+             */
+            function getRibbonIconSvg() {
+                return `
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 13.5c-2.8-3.2-4.5-5.6-4.5-7.8A4.5 4.5 0 0 1 12 2a4.5 4.5 0 0 1 4.5 3.7c0 2.2-1.7 4.6-4.5 7.8Z"></path>
+                        <path d="M12 13.5 7.5 21"></path>
+                        <path d="M12 13.5 16.5 21"></path>
+                    </svg>
+                `;
+            }
+
+            // =========================================================================
+            // TEMA TERANG / GELAP
+            // =========================================================================
+            function initTheme() {
+                const toggleBtn = document.getElementById('themeToggle');
+                try {
+                    const savedTheme = localStorage.getItem('peduliKankerTheme');
+                    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                        document.documentElement.classList.add('dark');
+                    }
+                } catch (e) {
+                    // Lewati jika localStorage tidak tersedia
+                }
+
+                if (toggleBtn) {
+                    toggleBtn.addEventListener('click', () => {
+                        const isDark = document.documentElement.classList.toggle('dark');
+                        try {
+                            localStorage.setItem('peduliKankerTheme', isDark ? 'dark' : 'light');
+                        } catch (e) {
+                            // Lewati jika penyimpanan dibatasi
+                        }
+                        showToast(isDark ? 'Mode gelap diaktifkan' : 'Mode terang diaktifkan');
+                    });
+                }
+            }
+
+            // =========================================================================
+            // NAVIGASI MOBILE, PROGRES MEMBACA & TOMBOL KEMBALI KE ATAS
+            // =========================================================================
+            function initNavigationAndScroll() {
+                const mobileBtn = document.getElementById('mobileMenuBtn');
+                const mobileMenu = document.getElementById('mobileMenu');
+                const iconOpen = document.getElementById('menuIconOpen');
+                const iconClose = document.getElementById('menuIconClose');
+                const progressBar = document.getElementById('readingProgressBar');
+                const backToTopBtn = document.getElementById('backToTopBtn');
+
+                function closeMobileMenu() {
+                    if (!mobileMenu || !mobileBtn) return;
+                    mobileMenu.classList.add('hidden');
+                    mobileBtn.setAttribute('aria-expanded', 'false');
+                    if (iconOpen) iconOpen.classList.remove('hidden');
+                    if (iconClose) iconClose.classList.add('hidden');
+                }
+
+                if (mobileBtn && mobileMenu) {
+                    mobileBtn.addEventListener('click', () => {
+                        const isHidden = mobileMenu.classList.toggle('hidden');
+                        mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+                        if (iconOpen) iconOpen.classList.toggle('hidden', !isHidden);
+                        if (iconClose) iconClose.classList.toggle('hidden', isHidden);
+                    });
+
+                    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+                        link.addEventListener('click', closeMobileMenu);
+                    });
+                }
+
+                window.addEventListener('scroll', () => {
+                    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+                    if (progressBar) {
+                        progressBar.style.width = `${percent}%`;
+                    }
+
+                    if (backToTopBtn) {
+                        if (scrollTop > 480) {
+                            backToTopBtn.classList.remove('hidden');
+                            backToTopBtn.classList.add('flex');
+                        } else {
+                            backToTopBtn.classList.add('hidden');
+                            backToTopBtn.classList.remove('flex');
+                        }
+                    }
+                }, { passive: true });
+
+                if (backToTopBtn) {
+                    backToTopBtn.addEventListener('click', () => {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+            }
+
+            // =========================================================================
+            // PENJELAJAH INTERAKTIF STADIUM KANKER
+            // =========================================================================
+            function initStageExplorer() {
+                const btnContainer = document.getElementById('stageButtons');
+                const detailBox = document.getElementById('stageDetail');
+                const progressBar = document.getElementById('stageProgressBar');
+                if (!btnContainer || !detailBox || !progressBar) return;
+
+                function selectStage(index) {
+                    const stage = STAGES_DATA[index];
+                    if (!stage) return;
+
+                    // Perbarui tampilan tombol aktif
+                    btnContainer.querySelectorAll('button').forEach((btn, idx) => {
+                        const isActive = idx === index;
+                        btn.setAttribute('aria-selected', String(isActive));
+                        if (isActive) {
+                            btn.className = 'py-3 px-1.5 sm:px-3 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-teal-600 text-white shadow-md scale-[1.02] focus:outline-none focus:ring-2 focus:ring-teal-500';
+                        } else {
+                            btn.className = 'py-3 px-1.5 sm:px-3 rounded-2xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500';
+                        }
+                    });
+
+                    // Perbarui indikator bar
+                    progressBar.className = `h-full rounded-full transition-all duration-500 ${stage.barColor} ${stage.widthClass}`;
+
+                    // Perbarui konten detail
+                    detailBox.innerHTML = `
+                        <div class="animate-fade-in space-y-3">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold ${stage.badgeClass}">${stage.label}</span>
+                                <h4 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">${stage.title}</h4>
+                            </div>
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">${stage.summary}</p>
+                            <div class="pt-2 border-t border-slate-200/80 dark:border-slate-700/80 text-xs sm:text-sm text-teal-800 dark:text-teal-300 font-medium flex items-start gap-2">
+                                <span class="mt-0.5 flex-shrink-0">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <path d="M12 16v-4"></path>
+                                        <path d="M12 8h.01"></path>
+                                    </svg>
+                                </span>
+                                <span>${stage.guidance}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Buat tombol Stadium 0 - IV
+                btnContainer.innerHTML = STAGES_DATA.map((stage, idx) => `
+                    <button type="button" role="tab" data-stage-index="${idx}" aria-selected="false">
+                        <span class="hidden sm:inline">Stadium </span>${stage.code}
+                    </button>
+                `).join('');
+
+                btnContainer.addEventListener('click', (e) => {
+                    const btn = e.target.closest('button[data-stage-index]');
+                    if (!btn) return;
+                    selectStage(Number(btn.getAttribute('data-stage-index')));
+                });
+
+                // Default menampilkan Stadium I
+                selectStage(1);
+            }
+
+            // =========================================================================
+            // KATALOG JENIS KANKER, PENCARIAN, FILTER & MODAL DETAIL
+            // =========================================================================
+            function initCancerCatalog() {
+                const grid = document.getElementById('cancerGrid');
+                const searchInput = document.getElementById('cancerSearchInput');
+                const filterContainer = document.getElementById('cancerFilterChips');
+                const emptyState = document.getElementById('cancerEmptyState');
+                const resetBtn = document.getElementById('resetSearchBtn');
+
+                const modal = document.getElementById('cancerModal');
+                const modalBackdrop = document.getElementById('modalBackdrop');
+                const closeModalBtn = document.getElementById('closeModalBtn');
+                const closeModalFooterBtn = document.getElementById('closeModalFooterBtn');
+                const modalTitle = document.getElementById('modalTitle');
+                const modalCategoryBadge = document.getElementById('modalCategoryBadge');
+                const modalIconWrap = document.getElementById('modalIconWrap');
+                const modalBody = document.getElementById('modalBody');
+
+                if (!grid) return;
+
+                let activeFilter = 'semua';
+                let searchQuery = '';
+
+                function openModal(cancerId) {
+                    const item = CANCERS_DATA.find((c) => c.id === cancerId);
+                    if (!item || !modal) return;
+
+                    modalTitle.textContent = item.name;
+                    modalCategoryBadge.textContent = item.categoryLabel;
+                    modalCategoryBadge.className = `inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold mb-1 ${item.badgeColor}`;
+                    modalIconWrap.className = `w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 ${item.ribbonColor}`;
+                    modalIconWrap.innerHTML = getRibbonIconSvg();
+
+                    modalBody.innerHTML = `
+                        <p class="leading-relaxed">${item.overview}</p>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                                <h4 class="font-bold text-slate-900 dark:text-white mb-2.5 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-amber-500"></span> Faktor Risiko Utama
+                                </h4>
+                                <ul class="space-y-1.5 text-xs sm:text-sm list-disc list-inside text-slate-600 dark:text-slate-300">
+                                    ${item.risks.map((r) => `<li>${r}</li>`).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                                <h4 class="font-bold text-slate-900 dark:text-white mb-2.5 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-rose-500"></span> Gejala yang Perlu Diwaspadai
+                                </h4>
+                                <ul class="space-y-1.5 text-xs sm:text-sm list-disc list-inside text-slate-600 dark:text-slate-300">
+                                    ${item.symptoms.map((s) => `<li>${s}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-teal-50/80 dark:bg-teal-900/25 border border-teal-200/70 dark:border-teal-800/60">
+                            <h4 class="font-bold text-teal-900 dark:text-teal-200 mb-1.5">Deteksi Dini &amp; Skrining</h4>
+                            <p class="text-xs sm:text-sm text-teal-800 dark:text-teal-100/90 leading-relaxed">${item.screening}</p>
+                        </div>
+                    `;
+
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    document.body.classList.add('overflow-hidden');
+                    if (closeModalBtn) closeModalBtn.focus();
+                }
+
+                function closeModal() {
+                    if (!modal) return;
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    document.body.classList.remove('overflow-hidden');
+                }
+
+                function renderCards() {
+                    const q = searchQuery.trim().toLowerCase();
+                    const filtered = CANCERS_DATA.filter((item) => {
+                        const matchCat = activeFilter === 'semua' || item.category === activeFilter;
+                        const matchQuery = !q ||
+                            item.name.toLowerCase().includes(q) ||
+                            item.shortDesc.toLowerCase().includes(q) ||
+                            item.categoryLabel.toLowerCase().includes(q);
+                        return matchCat && matchQuery;
+                    });
+
+                    if (filtered.length === 0) {
+                        grid.innerHTML = '';
+                        if (emptyState) emptyState.classList.remove('hidden');
+                        return;
+                    }
+
+                    if (emptyState) emptyState.classList.add('hidden');
+
+                    grid.innerHTML = filtered.map((item) => `
+                        <button type="button" data-cancer-id="${item.id}" class="group text-left h-full flex flex-col bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-teal-400 dark:hover:border-teal-600 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="w-11 h-11 rounded-2xl flex items-center justify-center ${item.ribbonColor} group-hover:scale-105 transition-transform">
+                                    ${getRibbonIconSvg()}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${item.badgeColor}">${item.categoryLabel}</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors mb-2">${item.name}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">${item.shortDesc}</p>
+                            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-teal-600 dark:text-teal-400">
+                                <span>Lihat detail &amp; deteksi dini</span>
+                                <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                            </div>
+                        </button>
+                    `).join('');
+                }
+
+                // Event listener delegasi klik kartu
+                grid.addEventListener('click', (e) => {
+                    const card = e.target.closest('button[data-cancer-id]');
+                    if (!card) return;
+                    openModal(card.getAttribute('data-cancer-id'));
+                });
+
+                // Pencarian langsung
+                if (searchInput) {
+                    searchInput.addEventListener('input', (e) => {
+                        searchQuery = e.target.value;
+                        renderCards();
+                    });
+                }
+
+                // Filter kategori
+                if (filterContainer) {
+                    filterContainer.addEventListener('click', (e) => {
+                        const chip = e.target.closest('button[data-filter]');
+                        if (!chip) return;
+                        activeFilter = chip.getAttribute('data-filter');
+
+                        filterContainer.querySelectorAll('button[data-filter]').forEach((btn) => {
+                            const active = btn.getAttribute('data-filter') === activeFilter;
+                            btn.className = active
+                                ? 'filter-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-teal-600 text-white shadow-sm'
+                                : 'filter-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-400';
+                        });
+                        renderCards();
+                    });
+                }
+
+                // Tombol reset pencarian
+                if (resetBtn) {
+                    resetBtn.addEventListener('click', () => {
+                        activeFilter = 'semua';
+                        searchQuery = '';
+                        if (searchInput) searchInput.value = '';
+                        if (filterContainer) {
+                            filterContainer.querySelectorAll('button[data-filter]').forEach((btn) => {
+                                const active = btn.getAttribute('data-filter') === 'semua';
+                                btn.className = active
+                                    ? 'filter-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-teal-600 text-white shadow-sm'
+                                    : 'filter-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-400';
+                            });
+                        }
+                        renderCards();
+                    });
+                }
+
+                // Menutup modal
+                if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+                if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+                if (closeModalFooterBtn) closeModalFooterBtn.addEventListener('click', closeModal);
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+                        closeModal();
+                    }
+                });
+
+                renderCards();
+            }
+
+            // =========================================================================
+            // DAFTAR PERIKSA GEJALA UNTUK CATATAN KONSULTASI DOKTER
+            // =========================================================================
+            function initSymptomChecklist() {
+                const container = document.getElementById('symptomChecklist');
+                const countBadge = document.getElementById('selectedSymptomCount');
+                const summaryText = document.getElementById('symptomSummaryText');
+                const copyBtn = document.getElementById('copySymptomBtn');
+                const clearBtn = document.getElementById('clearSymptomBtn');
+                if (!container) return;
+
+                const selectedIds = new Set();
+
+                function updateSummary() {
+                    const count = selectedIds.size;
+                    if (countBadge) countBadge.textContent = `${count} dipilih`;
+                    if (copyBtn) copyBtn.disabled = count === 0;
+
+                    if (!summaryText) return;
+                    if (count === 0) {
+                        summaryText.textContent = 'Centang keluhan di samping jika ada yang Anda atau keluarga alami, lalu salin sebagai pengingat saat berkonsultasi dengan dokter.';
+                    } else {
+                        summaryText.textContent = `Anda mencatat ${count} poin untuk didiskusikan bersama dokter. Pastikan juga mencatat sudah berapa lama keluhan berlangsung.`;
+                    }
+                }
+
+                container.innerHTML = SYMPTOMS_DATA.map((sym) => `
+                    <label class="cursor-pointer group flex items-start gap-3.5 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-600 shadow-sm transition-all select-none">
+                        <input type="checkbox" value="${sym.id}" class="symptom-check mt-1 w-5 h-5 rounded-md border-slate-300 text-teal-600 focus:ring-teal-500 cursor-pointer accent-teal-600">
+                        <div class="flex-1">
+                            <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors">${sym.title}</div>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${sym.desc}</p>
+                        </div>
+                    </label>
+                `).join('');
+
+                container.addEventListener('change', (e) => {
+                    const checkbox = e.target;
+                    if (!checkbox.classList.contains('symptom-check')) return;
+                    const card = checkbox.closest('label');
+
+                    if (checkbox.checked) {
+                        selectedIds.add(checkbox.value);
+                        if (card) {
+                            card.classList.add('border-teal-500', 'bg-teal-50/50', 'dark:bg-teal-900/20', 'dark:border-teal-600');
+                        }
+                    } else {
+                        selectedIds.delete(checkbox.value);
+                        if (card) {
+                            card.classList.remove('border-teal-500', 'bg-teal-50/50', 'dark:bg-teal-900/20', 'dark:border-teal-600');
+                        }
+                    }
+                    updateSummary();
+                });
+
+                if (copyBtn) {
+                    copyBtn.addEventListener('click', () => {
+                        if (selectedIds.size === 0) return;
+                        const items = SYMPTOMS_DATA
+                            .filter((s) => selectedIds.has(s.id))
+                            .map((s) => `- ${s.title}`);
+                        const textToCopy = [
+                            'Catatan Keluhan untuk Konsultasi Dokter:',
+                            ...items,
+                            '',
+                            'Durasi keluhan: (isi sesuai kondisi)',
+                            'Riwayat kesehatan/obat saat ini: (isi bila ada)'
+                        ].join('\n');
+
+                        const ok = copyTextSafely(textToCopy);
+                        showToast(ok ? 'Catatan konsultasi berhasil disalin!' : 'Maaf, gagal menyalin otomatis.');
+                    });
+                }
+
+                if (clearBtn) {
+                    clearBtn.addEventListener('click', () => {
+                        selectedIds.clear();
+                        container.querySelectorAll('.symptom-check').forEach((cb) => {
+                            cb.checked = false;
+                            const card = cb.closest('label');
+                            if (card) {
+                                card.classList.remove('border-teal-500', 'bg-teal-50/50', 'dark:bg-teal-900/20', 'dark:border-teal-600');
+                            }
+                        });
+                        updateSummary();
+                        showToast('Daftar catatan dibersihkan');
+                    });
+                }
+
+                updateSummary();
+            }
+
+            // =========================================================================
+            // TAB METODE PENGOBATAN
+            // =========================================================================
+            function initTreatmentTabs() {
+                const tabList = document.getElementById('treatmentTabs');
+                const contentBox = document.getElementById('treatmentContent');
+                if (!tabList || !contentBox) return;
+
+                function selectTreatment(index) {
+                    const t = TREATMENTS_DATA[index];
+                    if (!t) return;
+
+                    tabList.querySelectorAll('button').forEach((btn, idx) => {
+                        const isActive = idx === index;
+                        btn.setAttribute('aria-selected', String(isActive));
+                        btn.className = isActive
+                            ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 text-white shadow-sm transition-all'
+                            : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-700 transition-all';
+                    });
+
+                    contentBox.innerHTML = `
+                        <div class="grid md:grid-cols-12 gap-6 items-start animate-fade-in">
+                            <div class="md:col-span-7 space-y-3">
+                                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300">${t.role}</span>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">${t.title}</h3>
+                                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">${t.desc}</p>
+                            </div>
+                            <div class="md:col-span-5 bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700/80">
+                                <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Hal Penting untuk Diketahui</h4>
+                                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                    ${t.notes.map((n) => `
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="mt-1.5 w-2 h-2 rounded-full bg-teal-500 flex-shrink-0"></span>
+                                            <span>${n}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                tabList.innerHTML = TREATMENTS_DATA.map((t, idx) => `
+                    <button type="button" role="tab" data-treat-index="${idx}" aria-selected="false">${t.label}</button>
+                `).join('');
+
+                tabList.addEventListener('click', (e) => {
+                    const btn = e.target.closest('button[data-treat-index]');
+                    if (!btn) return;
+                    selectTreatment(Number(btn.getAttribute('data-treat-index')));
+                });
+
+                selectTreatment(0);
+            }
+
+            // =========================================================================
+            // MITOS VS FAKTA & FAQ ACCORDION
+            // =========================================================================
+            function initMythAndFaq() {
+                const mythContainer = document.getElementById('mythFactList');
+                const faqContainer = document.getElementById('faqList');
+
+                if (mythContainer) {
+                    mythContainer.innerHTML = MYTH_FACT_DATA.map((item, idx) => `
+                        <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                            <button type="button" class="accordion-btn w-full p-5 sm:p-6 text-left flex items-start justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+                                <div class="space-y-1.5">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 uppercase tracking-wide">Mitos</span>
+                                    <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">&ldquo;${item.myth}&rdquo;</h3>
+                                </div>
+                                <span class="accordion-icon mt-1 w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center flex-shrink-0 transition-transform duration-200 ${idx === 0 ? 'rotate-180' : ''}">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="m6 9 6 6 6-6"></path>
+                                    </svg>
+                                </span>
+                            </button>
+                            <div class="accordion-panel ${idx === 0 ? '' : 'hidden'} px-5 sm:px-6 pb-5 sm:pb-6 pt-0">
+                                <div class="p-4 rounded-2xl bg-emerald-50/80 dark:bg-emerald-900/20 border border-emerald-200/70 dark:border-emerald-800/50 space-y-1.5">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 uppercase tracking-wide">Fakta Medis</span>
+                                    <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${item.fact}</p>
+                                </div>
+                            </div>
+                        </article>
+                    `).join('');
+                }
+
+                if (faqContainer) {
+                    faqContainer.innerHTML = FAQ_DATA.map((item, idx) => `
+                        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                            <button type="button" class="accordion-btn w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+                                <span class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${item.q}</span>
+                                <span class="accordion-icon w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center flex-shrink-0 transition-transform duration-200 ${idx === 0 ? 'rotate-180' : ''}">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="m6 9 6 6 6-6"></path>
+                                    </svg>
+                                </span>
+                            </button>
+                            <div class="accordion-panel ${idx === 0 ? '' : 'hidden'} px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800/80 pt-3">
+                                ${item.a}
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                // Event listener delegasi untuk semua accordion
+                document.querySelectorAll('.accordion-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const panel = btn.nextElementSibling;
+                        const icon = btn.querySelector('.accordion-icon');
+                        if (!panel) return;
+                        const isHidden = panel.classList.toggle('hidden');
+                        btn.setAttribute('aria-expanded', String(!isHidden));
+                        if (icon) icon.classList.toggle('rotate-180', !isHidden);
+                    });
+                });
+            }
+
+            // =========================================================================
+            // KONTAK PENULIS (SALIN EMAIL)
+            // =========================================================================
+            function initAuthorContact() {
+                const copyEmailBtn = document.getElementById('copyAuthorEmailBtn');
+                if (!copyEmailBtn) return;
+
+                copyEmailBtn.addEventListener('click', () => {
+                    const ok = copyTextSafely('chintiadwiandini32@gmail.com');
+                    showToast(ok ? 'Email penulis berhasil disalin!' : 'Gagal menyalin email secara otomatis.');
+                });
+            }
+
+            // =========================================================================
+            // INISIALISASI SAAT HALAMAN SELESAI DIMUAT
+            // =========================================================================
+            document.addEventListener('DOMContentLoaded', () => {
+                try {
+                    const yearEl = document.getElementById('currentYear');
+                    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+                    initTheme();
+                    initNavigationAndScroll();
+                    initStageExplorer();
+                    initCancerCatalog();
+                    initSymptomChecklist();
+                    initTreatmentTabs();
+                    initMythAndFaq();
+                    initAuthorContact();
+                } catch (err) {
+                    console.error('Terjadi kesalahan saat menginisialisasi halaman:', err);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
